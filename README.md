@@ -14,7 +14,7 @@
 | [`Article`](Article/README.md) | Статьи, препринты, arXiv | `pdflatex` + `bibtex` | `demo.tex` | [`brainlab-article`](skills/brainlab-article/SKILL.md) |
 | [`Poster`](Poster/README.md) | Постеры A3–A0 для стендовых сессий | `pdflatex` + `bibtex` | `demo.tex` | [`brainlab-poster`](skills/brainlab-poster/SKILL.md) |
 | [`Presentation_BrainLab`](Presentation_BrainLab/README.md) | Доклады, конференции, публичные выступления (16:9) | **XeLaTeX** | `demo.tex` | [`brainlab-pres`](skills/brainlab-pres/SKILL.md) |
-| [`Presentation_Lecture`](Presentation_Lecture/README.md) | Лекции и семинары (4:3, ФПМИ / Иннополис / ИСП) | `pdflatex` | `main.tex` | [`brainlab-lecture-pres`](skills/brainlab-lecture-pres/SKILL.md) |
+| [`Presentation_Lecture`](Presentation_Lecture/README.md) | Лекции и семинары (4:3, ФПМИ / ЦУ / ЯрГУ) | `pdflatex` | `main.tex` | [`brainlab-lecture-pres`](skills/brainlab-lecture-pres/SKILL.md) |
 | [`Presentation_pptx`](Presentation_pptx/README.md) | Презентации в PowerPoint / Keynote / Google Slides (16:9) | — | `Шаблон презентации.pptx` | [`brainlab-presentation`](Presentation_pptx/brainlab-presentation.skill) |
 | [`Presentation_IAI`](Presentation_IAI/README.md) | Презентации в бренде ИИИ МФТИ (PowerPoint, 16:9) | — | шаблон в Google Slides | [`iii-presentation`](Presentation_IAI/iii-presentation.skill) |
 
