@@ -1,13 +1,16 @@
-\ProvidesPackage{shortcuts}[2025/04/14 MVP packages package]
-% xparse и etoolbox — явно: в ядре LaTeX до 2020-10 (Overleaf, TeX Live 2020)
-% \NewDocumentCommand без xparse не определён; на новых ядрах это no-op.
-\RequirePackage{xparse}
-\RequirePackage{etoolbox}
+% shortcuts.sty — математические обозначения и макросы для слайдов.
+\ProvidesPackage{shortcuts}[2025/09/30 Shortcuts for slides]
+
+\RequirePackage{amsmath}    % \DeclareMathOperator
+\RequirePackage{amssymb}    % \mathbb
+\RequirePackage{physics}    % \qty
+\RequirePackage{xparse}     % \NewDocumentCommand, \DeclareDocumentCommand
+
 % ========================
-% Определение множеств
+% Множества
 % ========================
 
-% Калиграфические
+% Каллиграфические буквы
 \newcommand{\cX}{\ensuremath{\mathcal{X}}}
 \newcommand{\cM}{\ensuremath{\mathcal{M}}}
 \newcommand{\cN}{\ensuremath{\mathcal{N}}}
@@ -19,8 +22,23 @@
 \newcommand{\cF}{\ensuremath{\mathcal{F}}}
 \newcommand{\cC}{\ensuremath{\mathcal{C}}}
 \newcommand{\cA}{\ensuremath{\mathcal{A}}}
+\newcommand{\cG}{\ensuremath{\mathcal{G}}}
+\newcommand{\cB}{\ensuremath{\mathcal{B}}}
+\newcommand{\cE}{\ensuremath{\mathcal{E}}}
+\newcommand{\cH}{\ensuremath{\mathcal{H}}}
+\newcommand{\cI}{\ensuremath{\mathcal{I}}}
+\newcommand{\cJ}{\ensuremath{\mathcal{J}}}
+\newcommand{\cK}{\ensuremath{\mathcal{K}}}
+\newcommand{\cQ}{\ensuremath{\mathcal{Q}}}
+\newcommand{\cR}{\ensuremath{\mathcal{R}}}
+\newcommand{\cS}{\ensuremath{\mathcal{S}}}
+\newcommand{\cU}{\ensuremath{\mathcal{U}}}
+\newcommand{\cV}{\ensuremath{\mathcal{V}}}
+\newcommand{\cW}{\ensuremath{\mathcal{W}}}
+\newcommand{\cY}{\ensuremath{\mathcal{Y}}}
+\newcommand{\cZ}{\ensuremath{\mathcal{Z}}}
 
-% Двойная линия
+% Числовые множества (ажурный шрифт); \Ss — симметричные матрицы, \Rd = R^d
 \newcommand{\N}{\ensuremath{\mathbb{N}}} 
 \newcommand{\Z}{\ensuremath{\mathbb{Z}}} 
 \newcommand{\Q}{\ensuremath{\mathbb{Q}}} 
@@ -33,9 +51,12 @@
 % Часто используемые обозначения
 % ========================
 \newcommand{\eps}{\ensuremath{\varepsilon}}
-\newcommand{\such}{\mid}
-\newcommand{\variance}{\mathbb{D}}
+\newcommand{\such}{\mid}             % «такие, что» в записи множеств
+\newcommand{\variance}{\mathbb{D}}   % дисперсия
+\newcommand{\prob}{\mathbb{P}}      % вероятность
+\newcommand{\ind}{\mathbb{I}}       % индикатор
 
+% Операторы: индексы под argmin, argmax и т.п. ставятся снизу
 \DeclareMathOperator*{\argmin}{argmin}
 \DeclareMathOperator*{\argmax}{argmax}
 \DeclareMathOperator*{\softmax}{softmax}
@@ -56,70 +77,110 @@
 \DeclareMathOperator*{\diam}{diam}
 \DeclareMathOperator*{\LMO}{LMO}
 \DeclareMathOperator*{\gap}{gap}
+\DeclareMathOperator*{\noise}{noise}
+\DeclareMathOperator*{\NS}{NS}
+
+% Распределения, статистики и метрики (прямым шрифтом)
+\DeclareMathOperator{\Bernoulli}{Bernoulli}
+\DeclareMathOperator{\Laplace}{Laplace}
+\DeclareMathOperator{\Bias}{Bias}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\SE}{SE}
+\DeclareMathOperator{\median}{median}
+\DeclareMathOperator{\MSE}{MSE}
+\DeclareMathOperator{\MAE}{MAE}
+\DeclareMathOperator{\logloss}{logloss}
+\DeclareMathOperator{\PLCC}{PLCC}
+\DeclareMathOperator{\SRCC}{SRCC}
+\DeclareMathOperator{\acc}{acc}
+\DeclareMathOperator{\errrate}{err\_rate}
+\DeclareMathOperator{\cost}{cost}
+\DeclareMathOperator{\mean}{mean}
+\DeclareMathOperator{\KL}{KL}
+\DeclareMathOperator{\IG}{IG}
+\DeclareMathOperator{\Corr}{Corr}
+\newcommand{\MLE}{\mathrm{MLE}}  % индекс оценки максимального правдоподобия
+\newcommand{\MAP}{\mathrm{MAP}}  % индекс MAP-оценки
 
 % ========================
 % Удобные макросы
 % ========================
 
-% Суммы
+% Суммы по i и j от 1 до #1
 \newcommand{\sumione}[1]{\ensuremath{\sum_{i=1}^{#1}}}
 \newcommand{\sumjone}[1]{\ensuremath{\sum_{j=1}^{#1}}}
 
-% Определение функции
+% Отображение: \map{f}{X}{Y} даёт f : X → Y
 \newcommand{\map}[3]{\ensuremath{#1 : #2 \to #3}}
 
-% Следует и равносильно
+% Следует и равносильно (с пробелами вокруг стрелки)
 \newcommand{\hence}{\ensuremath{\ \Longrightarrow\ }}
 \newcommand{\nas}{\ensuremath{\ \Longleftrightarrow\ }}
 
-% Транспонирование
+% Транспонирование: \trans(A) даёт (A)^T со скобками, \trans*(A) — A^T без скобок
 \NewDocumentCommand{\trans}{s d()}{%
   \ensuremath{%
     \IfBooleanTF{#1}{%
-      % Если звездочка указана: без скобок
       #2^\top%
     }{%
-      % Если звездочка не указана: с масштабируемыми скобками
       \left( #2 \right)^\top%
     }%
   }%
 }
 
-% Определение скалярного произведения
+% Скалярное произведение: \scalar{x, y} даёт ⟨x, y⟩
 \DeclareDocumentCommand{\scalar}{m}{%
   \ensuremath{\left\langle #1 \right\rangle}%
 }
 
-\usepackage{xifthen}
+% Матожидание: \expect{X}, \expect_{\xi}{X}, условное \expect{X | Y}.
+% Аргумент делится по символу |: часть до него — случайная величина, после — условие.
+\ExplSyntaxOn
 
-% Матожидание: \expect{X}, \expect_{\xi}{X}, \expect^{k}{X}, условное \expect{X | Y}
-\NewDocumentCommand{\expect@split}{m m m m}{%
+\cs_new_protected:Npn \alex_expect_split:n #1
+ {
+  \seq_set_split:Nnn \l_tmpa_seq {|} {#1}
+  \int_compare:nNnTF {\seq_count:N \l_tmpa_seq} = {1}
+   {
+    \ensuremath{ \left\lbrack \seq_item:Nn \l_tmpa_seq {1} \right\rbrack }
+   }
+   {
+    \ensuremath{
+      \left\lbrack
+        \seq_item:Nn \l_tmpa_seq {1}
+        \,\middle|\,
+        \seq_item:Nn \l_tmpa_seq {2}
+      \right\rbrack
+    }
+   }
+ }
+\cs_new_eq:NN \ExpectSplit \alex_expect_split:n
+
+\ExplSyntaxOff
+
+% Сама команда объявлена вне \ExplSyntaxOn: там _ и ^ — буквы, и индексы \expect_{...} не распознавались
+\NewDocumentCommand{\expect}{e{_^} m}{%
   \mathbb{E}%
   \IfNoValueF{#1}{_{#1}}%
   \IfNoValueF{#2}{^{#2}}%
-  \IfNoValueTF{#4}{\left[ #3 \right]}{\left[ #3 \,\middle|\, #4 \right]}%
-}
-\DeclareDocumentCommand{\expect}{e{_^} >{\SplitArgument{1}{|}} m}{%
-  \expect@split{#1}{#2}#3%
+  \ExpectSplit{#3}%
 }
 
 % ========================
-% Макросы для функций с индексами
+% Функции с индексами
 % ========================
 
-% Создает макросы для функций с возможностью индексов и масштабируемыми скобками
-\newcommand{\newfuncmacro}[1]{%
-  \expandafter\DeclareDocumentCommand\csname#1\endcsname{e{^_}D(){}}{%
-      #1%
-      \IfNoValueF{##1}{^{##1}}%
-      \IfNoValueF{##2}{_{##2}}%
-      \ifblank{##3}{}{\qty(##3)}% etoolbox; \IfBlankF есть только с LaTeX 2022-06
+% \newfuncmacro{f} создаёт команду \f: \f^{k}_{i}(x) даёт f^k_i(x)
+% с масштабируемыми скобками; без аргумента в скобках — просто f
+\NewDocumentCommand{\newfuncmacro}{m}{%
+  \expandafter\DeclareDocumentCommand\csname #1\endcsname{e{^_} d()}{%
+    #1%
+    \IfNoValueF{##1}{^{##1}}%
+    \IfNoValueF{##2}{_{##2}}%
+    \IfNoValueF{##3}{\qty(##3)}%
   }%
 }
 
-
-
-% Определение функций f, g, h с индексами 
 \newfuncmacro{f}
 \newfuncmacro{g}
 \newfuncmacro{h}
@@ -129,10 +190,11 @@
 % Набор текста
 % ========================
 
-% Бэкслэш для верных переносов слов. Пример: вместо кот/собака -> кот\bslash собака
+% Косая черта с возможностью переноса: кот\bslash собака вместо кот/собака
 \newcommand{\bslash}{/\hspace{0pt}}
 
-% Док-ва proofnec -- необходимо, proofsuf -- достаточно, proofnas -- необходимо и достаточно
+% Доказательства: proofnec — необходимость (⇒), proofsuf — достаточность (⇐),
+% proofnas — необходимость и достаточность (⇔)
 \newenvironment{proofnec}{%
   \par\noindent\textcircled{$\Rightarrow$}\quad
 }{\par}
@@ -144,109 +206,3 @@
 \newenvironment{proofnas}{%
   \par\noindent\textcircled{$\Leftrightarrow$}\quad
 }{\par}
-
-% множества, dotprod и модуль - 15.07
-\newcommand{\dotprod}[2]{\left\langle #1, #2 \right\rangle}
-% \newcommand{\abs}[1]{\left| #1 \right|}
-\newcommand{\set}[1]{\left\{ #1 \right\}}
-\newcommand{\cbraces}[1]{\left( #1 \right)}
-\newcommand{\sbraces}[1]{\left[ #1 \right]}
-
-\newcommand{\cnorm}{\omega}
-\newcommand{\EE}{\mathbb{E}}
-\newcommand{\VV}{\mathbf{V}}
-
-\newcommand{\Jac}{{ \bf \nabla F}}
-% \newcommand{\norm}[1]{\left \| #1 \right\|}
-\newcommand{\ED}[1]{\mathbf{E}_{\cD}\left[#1\right] }
-% \newcommand{\Tr}[1]{\mbox{Tr}\left( #1\right)}
-\newcommand{\ones}{e}
-
-\newcommand{\zero}{{\bf{0}}}
-\newcommand{\e}{{\varepsilon}}
-
-% caligraphic
-% \newcommand{\cA}{{\cal A}}
-\newcommand{\cB}{{\cal B}}
-%\newcommand{\cC}{{\cal C}}
-% \newcommand{\cD}{{\cal D}}
-\newcommand{\cE}{{\cal E}}
-% \newcommand{\cF}{{\cal F}}
-\newcommand{\cG}{{\cal G}}
-\newcommand{\cH}{{\cal H}}
-\newcommand{\cJ}{{\cal J}}
-\newcommand{\cK}{{\cal K}}
-% \newcommand{\cL}{{\cal L}}
-% \newcommand{\cM}{{\cal M}}
-% \newcommand{\cN}{{\cal N}}
-% \newcommand{\cO}{{\cal O}}
-% \newcommand{\cP}{{\cal P}}
-\newcommand{\cQ}{{\cal Q}}
-\newcommand{\cR}{{\cal R}}
-\newcommand{\cS}{{\cal S}}
-% \newcommand{\cT}{{\cal T}}
-\newcommand{\cU}{{\cal U}}
-\newcommand{\cV}{{\cal V}}
-% \newcommand{\cX}{{\cal X}}
-\newcommand{\cY}{{\cal Y}}
-\newcommand{\cW}{{\cal W}}
-\newcommand{\cZ}{{\cal Z}}
-
-% matrices
-\newcommand{\mA}{{\bf A}}
-\newcommand{\mB}{{\bf B}}
-\newcommand{\mC}{{\bf C}}
-\newcommand{\mE}{{\bf E}}
-\newcommand{\mF}{{\bf F}}
-\newcommand{\mG}{{\bf G}}
-\newcommand{\mH}{{\bf H}}
-\newcommand{\mI}{{\bf I}}
-\newcommand{\mJ}{{\bf J}}
-\newcommand{\mK}{{\bf K}}
-\newcommand{\mL}{{\bf L}}
-\newcommand{\mM}{{\bf M}}
-\newcommand{\mN}{{\bf N}}
-\newcommand{\mO}{{\bf O}}
-\newcommand{\mP}{{\bf P}}
-\newcommand{\mQ}{{\bf Q}}
-\newcommand{\mR}{{\bf R}}
-\newcommand{\mS}{{\bf S}}
-\newcommand{\mT}{{\bf T}}
-\newcommand{\mU}{{\bf U}}
-\newcommand{\mV}{{\bf V}}
-\newcommand{\mW}{{\bf W}}
-\newcommand{\mX}{{\bf X}}
-\newcommand{\mY}{{\bf Y}}
-\newcommand{\mZ}{{\bf Z}}
-
-% vectors
-%\newcommand{\va}{{a}}
-%\newcommand{\vb}{{b}}
-\newcommand{\vc}{{c}}
-\newcommand{\vve}{{e}}
-\newcommand{\vf}{{f}}
-\newcommand{\vg}{{g}}
-\newcommand{\vh}{{h}}
-\newcommand{\vi}{{i}}
-\newcommand{\vj}{{j}}
-\newcommand{\vK}{{k}}
-\newcommand{\vl}{{l}}
-\newcommand{\vm}{{m}}
-\newcommand{\vn}{{n}}
-\newcommand{\vo}{{o}}
-\newcommand{\vp}{{p}}
-\newcommand{\vq}{{q}}
-\newcommand{\vr}{{r}}
-\newcommand{\vs}{{s}}
-\newcommand{\vt}{{t}}
-%\newcommand{\vu}{{u}}
-\newcommand{\vv}{{v}}
-\newcommand{\vw}{{w}}
-\newcommand{\vx}{{x}}
-\newcommand{\vy}{{y}}
-\newcommand{\vz}{{z}}
-% конец 15.07
-
-% 23.09
-\RequirePackage{dsfont} % для \mathds в \PP
-\newcommand{\PP}{\mathds{P}} %probability

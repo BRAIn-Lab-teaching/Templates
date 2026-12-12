@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{pres}[2026/11/11 v3.1 Beamer presets (venue/lang/nav); совместим с pres и pres-2]
+\ProvidesPackage{pres}[2026/08/27 v3.0 Beamer presets (venue/lang/nav) — merge of pres + pres-2]
 
 % ==== Strict options (NO fallbacks) ====
 % Опции объявлены ДО зависимостей: часть пакетов грузится условно.
@@ -11,8 +11,8 @@
 \newcommand*\bb@braket{on}
 
 \DeclareOption{venue=fpmi}{\renewcommand*\bb@venue{fpmi}}
-\DeclareOption{venue=innopolis}{\renewcommand*\bb@venue{innopolis}}
-\DeclareOption{venue=isp}{\renewcommand*\bb@venue{isp}}
+\DeclareOption{venue=cu}{\renewcommand*\bb@venue{cu}}
+\DeclareOption{venue=yargu}{\renewcommand*\bb@venue{yargu}}
 
 \DeclareOption{lang=ru}{\renewcommand*\bb@lang{ru}}
 \DeclareOption{lang=en}{\renewcommand*\bb@lang{en}}
@@ -31,8 +31,8 @@
 
 % ANY other option -> HARD ERROR
 \DeclareOption*{%
-  \PackageError{pres}{Unknown option `\CurrentOption'}%
-  {Allowed options: venue=fpmi|innopolis|isp, lang=ru|en, navsymbols=show|hide,
+  \PackageError{brainbeamer}{Unknown option `\CurrentOption'}%
+  {Allowed options: venue=fpmi|cu|yargu, lang=ru|en, navsymbols=show|hide,
    braces=smart|physics, plots=on|off, braket=on|off.}%
 }
 \ProcessOptions\relax
@@ -42,8 +42,16 @@
 \RequirePackage[T1,T2A]{fontenc}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[english,russian]{babel}
+% Кириллица в закладках и метаданных PDF (иначе hyperref выкидывает её с предупреждением)
+\hypersetup{unicode=true}
 \RequirePackage{physics}
 \RequirePackage{shortcuts}
+% В cm-super у кириллического (T2A) рубленого шрифта cmss нет начертания b, только bx:
+% подгружаем описание шрифта и подменяем b на bx, чтобы не было предупреждения о подстановке
+\AtBeginDocument{%
+    \begingroup\fontencoding{T2A}\fontfamily{cmss}\selectfont\endgroup
+    \DeclareFontShape{T2A}{cmss}{b}{n}{<->ssub*cmss/bx/n}{}%
+}
 
 % math
 % amsxtra намеренно НЕ подключаем: он переопределяет \nobreakspace как
@@ -74,9 +82,8 @@
   \RequirePackage{tikz-3dplot}%
   \RequirePackage{pgfplots}%
   \pgfplotsset{compat=1.17}% NB: актуальная версия — 1.18; поднимать отдельным коммитом
-  % fill between — библиотека pgfplots, а не tikz: через \usetikzlibrary
-  % она грузится не полностью и \addplot fill between падает
-  \usepgfplotslibrary{fillbetween}%
+  \usepgfplotslibrary{fillbetween}% fill between в pgfplots
+  \pgfplotsset{legend style={fill=background}}% легенды на фоне слайда
 }{}
 \RequirePackage{tcolorbox}
 \RequirePackage{svg} % требует --shell-escape и inkscape при реальном \includesvg
@@ -97,14 +104,7 @@
 \RequirePackage{pifont}
 % braket подключается ПОСЛЕ physics и молча перекрывает \bra/\ket своими
 % версиями (он определяет их через \def). Отключается опцией braket=off.
-% Чтобы не ломать презентации, написанные под physics, \braket понимает оба
-% синтаксиса: \braket{a|b} (braket) и \braket{a}{b} (physics).
-\ifdefstring{\bb@braket}{on}{%
-  \RequirePackage{braket}%
-  \let\bb@braket@pkg\braket % braket.sty задаёт \braket через \def, \let достаточно
-  \RenewDocumentCommand\braket{m g}{%
-    \IfValueTF{#2}{\bb@braket@pkg{#1|#2}}{\bb@braket@pkg{#1}}}%
-}{}
+\ifdefstring{\bb@braket}{on}{\RequirePackage{braket}}{}
 
 % algorithms
 \RequirePackage{algorithm}
@@ -152,42 +152,37 @@
 \colorlet{badgeFill}{red}       % заливка бейджа \PDFbadge
 \colorlet{badgeText}{white}
 
-% Расширенное оформление (светлый фон, плашки, полоска на титуле) включается
-% только для venue=fpmi; isp и innopolis остаются в своём фирменном виде.
+% Расширенное оформление (светлый фон, плашки, полоска на титуле); включается для всех площадок.
 \newbool{bb@newstyle}
 
 % ==== Venue presets ====
+% Все площадки в одной палитре курса; различаются организацией и логотипом.
+\booltrue{bb@newstyle}%
+\colorlet{primary}{berry}%
+\colorlet{secondary}{apricot}%
+\colorlet{accent}{amber}%
+\colorlet{surface}{papaya}%
+\colorlet{background}{floral}%
+\colorlet{ink}{inkBerry}%
+\definecolor{onPrimary}{HTML}{FBF8F1}%
+\colorlet{onSecondary}{inkBerry}%
+\colorlet{badgeFill}{berry}%
+\colorlet{badgeText}{onPrimary}%
 \expandafter\ifstrequal\expandafter{\bb@venue}{fpmi}{%
-  \booltrue{bb@newstyle}%
-  \colorlet{primary}{berry}%
-  \colorlet{secondary}{apricot}%
-  \colorlet{accent}{amber}%
-  \colorlet{surface}{papaya}%
-  \colorlet{background}{white}% белый фон (раньше floral #FBF8F1)
-  \colorlet{ink}{inkBerry}%
-  \definecolor{onPrimary}{HTML}{FBF8F1}%
-  \colorlet{onSecondary}{inkBerry}%
-  \colorlet{badgeFill}{berry}%
-  \colorlet{badgeText}{onPrimary}%
   \renewcommand*\InstituteLong{Московский физико-технический институт}%
   \renewcommand*\LogoPath{logos/fpmi.png}%
 }{%
-\expandafter\ifstrequal\expandafter{\bb@venue}{innopolis}{%
-  \definecolor{primary}{RGB}{64,187,32}%
-  \definecolor{secondary}{RGB}{19,21,42}%
-  \renewcommand*\InstituteLong{Innopolis University}%
-  \renewcommand*\LogoPath{logos/innopolis.png}%
-}{
-\expandafter\ifstrequal\expandafter{\bb@venue}{isp}{%
-  \definecolor{primary}{RGB}{3,91,169}%
-  \definecolor{secondary}{RGB}{255,255,255}%
-  \definecolor{onSecondary}{rgb}{0,0,0}%
-  \renewcommand*\InstituteLong{ИСП РАН}%
-  \renewcommand*\LogoPath{logos/isp.png}%
-}{
-  \PackageError{pres}
+\expandafter\ifstrequal\expandafter{\bb@venue}{cu}{%
+  \renewcommand*\InstituteLong{Центральный университет}%
+  \renewcommand*\LogoPath{logos/cu.png}%
+}{%
+\expandafter\ifstrequal\expandafter{\bb@venue}{yargu}{%
+  \renewcommand*\InstituteLong{Ярославский государственный университет им.~П.\,Г.~Демидова}%
+  \renewcommand*\LogoPath{logos/yargu.png}%
+}{%
+  \PackageError{brainbeamer}
         {Invalid value for option `venue`: \bb@venue}
-        {Allowed values: venue=fpmi|innopolis|isp.}%
+        {Allowed values: venue=fpmi|cu|yargu.}%
 }}}
 
 % ==== Beamer color bindings (общие для всех venue — как в исходном стилевике) ====
@@ -201,7 +196,7 @@
 \setbeamercolor{structure}{fg=primary}
 \setbeamercolor{section in toc}{fg=primary}
 
-% ==== Оформление ФПМИ (venue=fpmi): светлый фон, плашки, акценты ====
+% ==== Оформление курса: светлый фон, плашки, акценты ====
 \ifbool{bb@newstyle}{%
   % фон и основной текст
   \setbeamercolor{normal text}{bg=background,fg=ink}
@@ -216,8 +211,7 @@
 
   % заголовки
   \setbeamercolor{frametitle}{bg=primary,fg=onPrimary}
-  % подзаголовок лежит на той же бордовой плашке, что и заголовок
-  \setbeamercolor{framesubtitle}{parent=,fg=secondary}
+  \setbeamercolor{framesubtitle}{parent=,fg=primary}
   % название лекции на титуле — плашка Apricot Cream под текстом
   \setbeamercolor{title}{parent=,bg=secondary,fg=primary}
   \setbeamercolor{subtitle}{fg=accent}
@@ -279,8 +273,7 @@
   \addtobeamertemplate{title page}{\global\booltrue{bb@titleframe}}{}
   \addtobeamertemplate{headline}{}{%
     \ifbool{bb@titleframe}{%
-      % нулевая высота: иначе шапка титула на 2.2pt выше рассчитанной -> Overfull \vbox
-      \nointerlineskip\vbox to 0pt{\hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=2.2pt,dp=0pt]{headline rule}\end{beamercolorbox}}\vss}%
+      \vbox to 0pt{\hbox{\begin{beamercolorbox}[wd=\paperwidth,ht=2.2pt,dp=0pt]{headline rule}\end{beamercolorbox}}\vss}%
     }{}%
   }
   \addtobeamertemplate{footline}{}{\global\boolfalse{bb@titleframe}}
@@ -317,19 +310,15 @@
   \renewcommand{\algorithmicensure}{\textbf{Output:}}
   \AtBeginDocument{\renewcommand{\figurename}{Figure}\renewcommand{\tablename}{Table}}
 }{
-  \PackageError{pres}
+  \PackageError{brainbeamer}
         {Invalid value for option `lang`: \bb@lang}
         {Allowed values: lang=en|ru.}%
 }}
 
 % Вход/Выход внутри algorithmic. В pres-2 подписи были жёстко русскими —
 % теперь берутся из \algorithmicrequire/\algorithmicensure и следуют lang=.
-% Объявляются в начале документа и только если автор не объявил их сам:
-% в старых презентациях под pres они часто определены в преамбуле.
-\AtBeginDocument{%
-  \providecommand{\AlgInput}[1]{\Statex \algorithmicrequire\ #1}%
-  \providecommand{\AlgOutput}[1]{\Statex \algorithmicensure\ #1}%
-}
+\newcommand{\AlgInput}[1]{\Statex \algorithmicrequire\ #1}
+\newcommand{\AlgOutput}[1]{\Statex \algorithmicensure\ #1}
 
 % нумерация подписей: "Рис. 1: ..." / "Таблица 1: ..." вместо "Рис.: ..."
 % (без этого beamer печатает подпись без номера и \ref на рисунок не работает)
@@ -339,9 +328,7 @@
 \newtheorem*{thm}{\NameTheorem}
 \newtheorem*{lem}{\NameLemma}
 \newtheorem*{defn}{\NameDefinition}
-% prop появился позже thm/lem/defn, и старые презентации объявляют его сами
-% (\newtheorem*{prop}{...}) — поэтому создаём его, только если его нет.
-\AtBeginDocument{\ifcsundef{prop}{\newtheorem*{prop}{\NameProposition}}{}}
+\newtheorem*{prop}{\NameProposition}
 % Заголовок и квадратик доказательства — отдельные команды, чтобы доказательство
 % можно было разорвать между кадрами: \proofhead в конце одного, \proofqed в другом.
 \newcommand{\proofhead}[1][\NameProof]{\par\noindent\textit{#1.}\ }
@@ -458,32 +445,7 @@
 \ProvideDocumentCommand\norm{ m }{}
 \ProvideDocumentCommand\scalar{ m }{}
 
-% Оригиналы physics сохраняем: формы, которых умные скобки не знают
-% (\qty\big(..\big), \norm*{x}, \norm\Big{x}), отдаются им — иначе старые
-% презентации под physics молча печатают лишние символы.
-% Без \NewCommandCopy: его нет в ядре LaTeX до 2020-10 (Overleaf, TeX Live 2020),
-% а \let для xparse-команд не работает. Поэтому ссылаемся на исходники physics:
-% \qty — это просто \quantity, \norm — одна строка через \braces (physics.sty).
-\newcommand\bb@physics@qty{\quantity}
-\NewDocumentCommand\bb@physics@norm{ l m }{\braces#1{\lVert}{\rVert}{#2}}
-
-% \bb@sizedispatch{оригинал}{умная версия}: смотрит на следующий токен
-\newcommand\bb@sizedispatch[2]{%
-  \def\bb@sz@orig{#1}\def\bb@sz@smart{#2}%
-  \futurelet\bb@sz@next\bb@sz@dispatch}
-\newcommand\bb@sz@dispatch{%
-  \let\bb@sz@go\bb@sz@smart
-  \ifx\bb@sz@next*\let\bb@sz@go\bb@sz@orig\fi
-  \ifx\bb@sz@next\big\let\bb@sz@go\bb@sz@orig\fi
-  \ifx\bb@sz@next\Big\let\bb@sz@go\bb@sz@orig\fi
-  \ifx\bb@sz@next\bigg\let\bb@sz@go\bb@sz@orig\fi
-  \ifx\bb@sz@next\Bigg\let\bb@sz@go\bb@sz@orig\fi
-  \bb@sz@go}
-
-\RenewDocumentCommand\qty{}{\bb@sizedispatch{\bb@physics@qty}{\bb@smart@qty}}
-\RenewDocumentCommand\norm{}{\bb@sizedispatch{\bb@physics@norm}{\bb@smart@norm}}
-
-\NewDocumentCommand\bb@smart@qty{ g d[] d() d|| }
+\RenewDocumentCommand\qty{ g d[] d() d|| }
 {%
   \IfValueTF{#1}
     {{\custombraces@braces{\lbrace}{#1}{\rbrace}}}
@@ -502,7 +464,7 @@
   }%
 }
 
-\NewDocumentCommand\bb@smart@norm{ m }
+\RenewDocumentCommand\norm{ m }
 {%
   \ensuremath{\mathord{\custombraces@braces{\lVert}{#1}{\rVert}}}%
 }
@@ -580,7 +542,15 @@
 
 % логотип площадки — первый в ряду. \LogoPath не разворачивается здесь,
 % поэтому его можно переопределить в .tex уже после \usepackage{pres}.
-\AddLogo{\LogoPath}
+% Для ЯрГУ (совместная программа) на титуле сразу четыре логотипа.
+\expandafter\ifstrequal\expandafter{\bb@venue}{yargu}{%
+  \AddLogo[width=2cm]{\LogoPath}%
+  \AddLogo{logos/fpmi.png}%
+  \AddLogo{logos/iii.png}%
+  \AddLogo{logos/brainlab.png}%
+}{%
+  \AddLogo{\LogoPath}%
+}
 
 \titlegraphic{\LogoRow}
 \institute[]{\InstituteLong}
