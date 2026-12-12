@@ -2,7 +2,7 @@
 
 Шаблон лекционной презентации на `beamer` для курсов и семинаров: формат 4:3,
 панель разделов сверху, теоремы и алгоритмы, оформление под площадку
-(`venue=fpmi|innopolis|isp`). Компилируется `pdflatex` (на Overleaf — компилятор pdfLaTeX по умолчанию).
+(`venue=fpmi|cu|yargu`). Компилируется `pdflatex` (на Overleaf — компилятор pdfLaTeX по умолчанию).
 [Шаблон в Overleaf](https://www.overleaf.com/read/btpqwqvvzvmd#f07248)
 
 > **TeX Live 2026** (минимум 2025). На Overleaf: Menu → Settings → TeX Live version →
@@ -20,8 +20,7 @@
 
 ## Быстрый старт
 
-1. Скопируйте папку `Presentation_Lecture/` целиком. Для старой лекции достаточно
-   положить рядом с ней новые `pres.sty` и `shortcuts.sty` (см. «Совместимость»).
+1. Скопируйте папку `Presentation_Lecture/` целиком.
 2. В `main.tex` выберите площадку и язык: `\usepackage[venue=fpmi,lang=ru]{pres}`.
 3. Замените `\title`, `\subtitle`, `\author`, `\date`, разбейте лекцию на `\section`
    — из них строится панель навигации.
@@ -58,7 +57,7 @@ pdflatex main.tex && pdflatex main.tex
 
 | Опция | Значения | По умолчанию | Что делает |
 |---|---|---|---|
-| `venue` | `fpmi`, `innopolis`, `isp` | `fpmi` | Цвета, логотип, название организации |
+| `venue` | `fpmi`, `cu`, `yargu` | `fpmi` | Логотип и название организации |
 | `lang` | `ru`, `en` | `ru` | Названия теорем, алгоритмов, подписей |
 | `navsymbols` | `show`, `hide` | `show` | Кнопки навигации внизу справа |
 | `braces` | `smart`, `physics` | `smart` | `smart` — «умные» скобки у `\qty`, `\norm`, `\scalar` (см. ниже); `physics` — как в пакете `physics` |
@@ -68,51 +67,39 @@ pdflatex main.tex && pdflatex main.tex
 Фолбэков нет намеренно: любая другая опция или другое значение — ошибка компиляции с подсказкой,
 что допустимо.
 
-## Совместимость со старыми версиями
+## Совместимость
 
-Этот `pres.sty` (v3.1) собирает презентации, написанные под все прежние варианты стилевика:
-исходный `pres.sty` из этого репозитория, `pres.sty` с pgfplots и `braket` и `pres-2.sty` (v3.0)
-с логотипами и опциями. Достаточно положить рядом с презентацией новые `pres.sty` и
-`shortcuts.sty`. Что для этого сделано:
-
-- `prop`, `\AlgInput`, `\AlgOutput` создаются, только если презентация не объявила их сама —
-  старые `\newtheorem*{prop}{...}` в преамбуле не падают с `already defined`.
-- Умные скобки не трогают формы `physics`, которых не знают: `\norm*{x}`, `\norm\big{x}`,
-  `\qty\big(x)` работают как раньше.
-- `\braket` понимает оба синтаксиса: `\braket{a|b}` (braket) и `\braket{a}{b}` (physics).
-- `\expect` работает и с индексами: `\expect_{\xi}{X | Y}`.
-
-Внешний вид старых презентаций может немного отличаться: скобки `\qty(...)` у невысокого
-содержимого теперь `\bigl`/`\bigr`, наконечник `->` в TikZ — `latex`. Вернуть скобки
-`physics` — опция `braces=physics`.
+Эта версия не совместима с презентациями под прежний стилевик (v3.1): убраны `venue=innopolis|isp`,
+обратная совместимость `\braket`/`\qty`/`\norm` с `physics`, условное объявление
+`prop`/`\AlgInput`/`\AlgOutput`, а из `shortcuts.sty` — старые макросы (`\dotprod`, `\set`,
+`\cbraces`, `\sbraces`, `\EE`, `\VV`, `\ED`, `\PP`, `\e`, матрицы `\mA`–`\mZ`, векторы `\vc`–`\vz`).
+Старую лекцию переводите на новые обозначения или оставляйте с её прежними `.sty`.
 
 ## Venue
 
-| `venue` | Основной цвет | Второй цвет | Организация |
-|---|---|---|---|
-| `fpmi` | Vintage Berry `#8D4865` | Apricot Cream `#F7C57C` | МФТИ |
-| `innopolis` | зелёный `#40BB20` | тёмно-синий `#13152A` | Innopolis University |
-| `isp` | синий `#035BA9` | белый | ИСП РАН |
+| `venue` | Организация | Логотипы на титуле |
+|---|---|---|
+| `fpmi` | Московский физико-технический институт | `logos/fpmi.png` |
+| `cu` | Центральный университет | `logos/cu.png` |
+| `yargu` | Ярославский государственный университет им. П. Г. Демидова | `logos/yargu.png`, `fpmi.png`, `iai.png`, `brainlab.png` |
 
-**Расширенное оформление включается только при `venue=fpmi`**: плашки под
-блоками и теоремами, абрикосовая подложка под названием на титуле, бордовая полоска под верхним
-колонтитулом (только на титульном слайде). Фон слайдов белый во всех venue. `isp` и `innopolis`
-остаются в классическом виде — стандартные блоки beamer в фирменных цветах.
+Все площадки оформлены одинаково, в палитре курса: плашки под блоками и теоремами,
+абрикосовая подложка под названием на титуле, бордовая полоска под верхним колонтитулом
+(только на титульном слайде), фон Floral White. Различаются только организация и логотипы.
 
-### Палитра ФПМИ
+### Палитра
 
 | Роль | Цвет | Где видно |
 |---|---|---|
 | `primary` | `#8D4865` Vintage Berry | плашка заголовка слайда, шапки блоков, колонтитул, маркеры списков |
 | `secondary` | `#F7C57C` Apricot Cream | панель разделов, подложка названия на титуле, example-блоки |
 | `surface` | `#FBEDD6` Papaya Whip | тело блоков и теорем, `tcolorbox` |
-| `background` | `#FFFFFF` белый | фон слайда |
+| `background` | `#FBF8F1` Floral White | фон слайда, фон легенд pgfplots |
 | `accent` | `#8A5A12` | ссылки, `\alert`, alert-блоки |
 | `ink` | `#3A2233` | основной текст |
 
-Названия ролей одинаковы для всех venue, значения — разные. В своих слайдах используйте роли
-(`\color{primary}`), а не сырые имена палитры (`berry`, `apricot`), иначе при смене venue цвета
-разъедутся.
+В своих слайдах используйте роли (`\color{primary}`), а не сырые имена палитры
+(`berry`, `apricot`): так рисунки следуют за палитрой, если она поменяется.
 
 ## Что доступно в документе
 
@@ -136,7 +123,7 @@ decorations.markings, patterns, patterns.meta`; при `plots=on` — `pgfplots`
 `\usepackage{pres}`):
 
 ```latex
-\AddLogo{logos/isp.png}
+\AddLogo{logos/brainlab.png}
 \AddLogo[height=1.1cm]{logos/other.pdf}   % своя высота или width=...
 \ClearLogos                               % убрать все, включая логотип площадки
 ```
@@ -194,22 +181,19 @@ decorations.markings, patterns, patterns.meta`; при `plots=on` — `pgfplots`
 
 ## Сокращения из `shortcuts.sty`
 
-Множества `\R \N \Z \Q \Ss \Rd`, каллиграфические `\cA`–`\cZ` (кроме `\cI`),
-матрицы `\mA`–`\mZ` (кроме `\mD`), буквенные векторы `\vc`–`\vz` (кроме `\vd`, `\vk`),
-`\e` = `\varepsilon`.
-
-Три коротких имени заняты другим: `\va{x}`, `\vb{x}`, `\vu{x}` — это команды пакета `physics`
-(вектор со стрелкой, жирный вектор, единичный вектор), они требуют аргумент;
-`\ve{a}{b}` из `pres.sty` — скалярное произведение, вектор `e` называется `\vve`.
+Множества `\R \N \Z \Q \Ss \Rd`, каллиграфические `\cA`–`\cZ`, `\eps` = `\varepsilon`.
 
 ```latex
 \scalar{a, b}           % <a, b>
-\norm{x} \abs{x} \set{a,b} \cbraces{x} \sbraces{x}
-\EE  \Exp  \ED{X}       % математическое ожидание
-\expect{X}  \expect_{\xi}{X | Y}   % E[X], условное E_xi[X | Y]
-\PP(A)                  % вероятность (\mathds из dsfont)
+\norm{x} \abs{x}        % из physics, со «умными» скобками
+\Exp  \expect{X}  \expect_{\xi}{X | Y}   % E, E[X], условное E_xi[X | Y]
+\prob(A)  \ind  \variance               % P, индикатор I, дисперсия D
 \f^2_i(x)               % f^2_i(x) с масштабируемыми скобками; также \g и \h
-\argmin \argmax \dom \conv \dist \diam \Var \sign
+\trans(A)  \trans*(A)   % (A)^T и A^T
+\map{f}{X}{Y}  \hence  \nas  \such  \sumione{n}  \bslash
+\argmin \argmax \softmax \dom \conv \dist \diam \Var \sign \diag
+\MSE \MAE \KL \Cov \Corr \Bias \IG \acc \errrate \logloss \median \mean
+\Bernoulli \Laplace  _{\MLE}  _{\MAP}
 ```
 
 `\f`, `\g`, `\h` занимают короткие имена. Если подключите пакет, который их использует,
@@ -217,11 +201,10 @@ decorations.markings, patterns, patterns.meta`; при `plots=on` — `pgfplots`
 
 **Умные скобки** (`braces=smart`): `\qty(...)`, `\qty[...]`, `\qty{...}`, `\qty|...|`, `\norm{...}`,
 `\scalar{...}` измеряют содержимое. Если оно не выше `x^{k+1+f}_f`, ставятся `\bigl`/`\bigr`,
-иначе `\left`/`\right`. Формы `\norm*{x}`, `\norm\big{x}`, `\qty\big(x)` обрабатывает `physics`.
+иначе `\left`/`\right`. 
 
 **`braket`** (`braket=on`) переопределяет `\bra`, `\ket`, `\set` и добавляет `\Set`, `\Braket`.
-`\set{x | x > 0}` — множество с вертикальной чертой; `\braket` понимает и `\braket{a|b}`,
-и `\braket{a}{b}`.
+`\set{x | x > 0}` — множество с вертикальной чертой; `\braket{a|b}` — синтаксис пакета `braket`.
 
 ## Известные особенности
 

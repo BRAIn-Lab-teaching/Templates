@@ -10,7 +10,7 @@
 [`Presentation_pptx`](../Presentation_pptx/README.md) (PowerPoint) или
 [`Presentation_BrainLab`](../Presentation_BrainLab/README.md) (LaTeX).
 
-> **Скилл для Claude:** [`iii-presentation.skill`](iii-presentation.skill)
+> **Скилл для Claude:** [`iai-presentation.skill`](iai-presentation.skill)
 > собирает `.pptx` в бренде ИИИ МФТИ из плана, заметок или текста, а также
 > переоформляет готовую презентацию. Русский и английский. Как установить — в
 > [корневом README](../README.md#скиллы-для-claude).
@@ -26,4 +26,4 @@
 
 | Файл | Что это |
 |---|---|
-| `iii-presentation.skill` | Скилл Claude для `.pptx` в бренде ИИИ МФТИ |
+| `iai-presentation.skill` | Скилл Claude для `.pptx` в бренде ИИИ МФТИ |

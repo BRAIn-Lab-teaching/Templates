@@ -14,9 +14,9 @@
 | [`Article`](Article/README.md) | Статьи, препринты, arXiv | `pdflatex` + `bibtex` | `demo.tex` | [`brainlab-article`](skills/brainlab-article/SKILL.md) |
 | [`Poster`](Poster/README.md) | Постеры A3–A0 для стендовых сессий | `pdflatex` + `bibtex` | `demo.tex` | [`brainlab-poster`](skills/brainlab-poster/SKILL.md) |
 | [`Presentation_BrainLab`](Presentation_BrainLab/README.md) | Доклады, конференции, публичные выступления (16:9) | **XeLaTeX** | `demo.tex` | [`brainlab-pres`](skills/brainlab-pres/SKILL.md) |
-| [`Presentation_Lecture`](Presentation_Lecture/README.md) | Лекции и семинары (4:3, ФПМИ / Иннополис / ИСП) | `pdflatex` | `main.tex` | [`brainlab-lecture-pres`](skills/brainlab-lecture-pres/SKILL.md) |
+| [`Presentation_Lecture`](Presentation_Lecture/README.md) | Лекции и семинары (4:3, ФПМИ / ЦУ / ЯрГУ) | `pdflatex` | `main.tex` | [`brainlab-lecture-pres`](skills/brainlab-lecture-pres/SKILL.md) |
 | [`Presentation_pptx`](Presentation_pptx/README.md) | Презентации в PowerPoint / Keynote / Google Slides (16:9) | — | `Шаблон презентации.pptx` | [`brainlab-presentation`](Presentation_pptx/brainlab-presentation.skill) |
-| [`Presentation_IAI`](Presentation_IAI/README.md) | Презентации в бренде ИИИ МФТИ (PowerPoint, 16:9) | — | шаблон в Google Slides | [`iii-presentation`](Presentation_IAI/iii-presentation.skill) |
+| [`Presentation_IAI`](Presentation_IAI/README.md) | Презентации в бренде ИИИ МФТИ (PowerPoint, 16:9) | — | шаблон в Google Slides | [`iai-presentation`](Presentation_IAI/iai-presentation.skill) |
 
 Шаблоны в Overleaf: [статья](https://www.overleaf.com/read/ctmzkhnmckpw#e2be80),
 [постер](https://www.overleaf.com/read/kshvrwsqhrgn#824620),
@@ -75,7 +75,7 @@ PowerPoint или Google Slides — `Presentation_pptx`. Выступаете о
 | [`brainlab-pres`](skills/brainlab-pres/SKILL.md) | `Presentation_BrainLab` | Собирает доклад из статьи, чужой beamer-презентации, `.pptx`/PDF слайдов или текста | [`.skill`](skills/brainlab-pres.skill) |
 | [`brainlab-lecture-pres`](skills/brainlab-lecture-pres/SKILL.md) | `Presentation_Lecture` | Верстает или переоформляет лекцию из beamer-`.tex`, PDF/`.pptx`, конспекта, markdown | [`.skill`](skills/brainlab-lecture-pres.skill) |
 | `brainlab-presentation` | `Presentation_pptx` | Собирает или переоформляет `.pptx` в бренде BrainLab из плана, заметок или готовой презентации | [`.skill`](Presentation_pptx/brainlab-presentation.skill) |
-| `iii-presentation` | `Presentation_IAI` | То же для бренда ИИИ МФТИ (не BrainLab) | [`.skill`](Presentation_IAI/iii-presentation.skill) |
+| `iai-presentation` | `Presentation_IAI` | То же для бренда ИИИ МФТИ (не BrainLab) | [`.skill`](Presentation_IAI/iai-presentation.skill) |
 | [`presentation`](skills/presentation/SKILL.md) | — (свой стиль в `examples/`) | Пишет и правит доклады в Beamer: сторителлинг, вёрстка, проверка переполнения кадров, фирменная палитра лаборатории (сливовый и кремовый) | [`.skill`](skills/presentation.skill) |
 | [`paper-to-social`](skills/paper-to-social/SKILL.md) | — | Посты о статье для Telegram, X, LinkedIn и Хабра: голос лаборатории, проверенные числа и рисунки, без ИИ-штампов, логотипы и палитра в `assets/` | [`.skill`](skills/paper-to-social.skill) |
 
